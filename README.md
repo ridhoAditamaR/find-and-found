@@ -26,10 +26,10 @@ Rincian lengkap ada di [PRD.md](PRD.md). Panduan kerja Git tim ada di [docs/git-
 
 | Peran | Tanggung jawab | Anggota | GitHub |
 | --- | --- | --- | --- |
-| Repo Maintainer | Inisialisasi repo, undang tim, `.gitignore`, struktur folder | [isi nama] | [@username] |
-| PRD: Scope & User Flow | Latar belakang produk, target pengguna, alur sistem | [isi nama] | [@username] |
-| PRD: Tech & Components | Daftar section Figma, token desain, rencana teknologi | [isi nama] | [@username] |
-| README & PR Reviewer | README profil tim dan validasi PR rekan sebelum merge | [isi nama] | [@username] |
+| Repo Maintainer | Inisialisasi repo, undang tim, `.gitignore`, struktur folder | [Ridho] | [@username] |
+| PRD: Scope & User Flow | Latar belakang produk, target pengguna, alur sistem | [Alisyah] | [@username] |
+| PRD: Tech & Components | Daftar section Figma, token desain, rencana teknologi | [anjar] | [@username] |
+| README & PR Reviewer | README profil tim dan validasi PR rekan sebelum merge | [afdal dan barrie] | [@username] |
 
 Jika tim hanya 3 orang, satu anggota memegang dua peran.
 

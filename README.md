@@ -2,8 +2,6 @@
 
 Platform web untuk melaporkan, mencari, dan mengklaim **barang hilang maupun temuan** di lingkungan kampus, supaya informasi tidak lagi tersebar di grup chat dan media sosial.
 
-> Status: **Modul 6, fondasi repositori dan dokumentasi.
-
 ## Tentang proyek
 
 Mahasiswa yang kehilangan dompet, ponsel, laptop, kartu mahasiswa, atau kunci biasanya bertanya di grup chat. Informasinya cepat tenggelam, dan tidak ada cara pasti untuk memastikan barang kembali ke pemilik yang benar.

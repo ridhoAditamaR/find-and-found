@@ -18,10 +18,11 @@ README ini menjelaskan cara menjalankan aplikasi di komputer lokal agar mentor, 
 
 | Peran | Tanggung jawab | Anggota |
 | --- | --- | --- |
-| Repo Maintainer | Inisialisasi repositori, pengaturan Git, dan struktur folder | Ridho |
-| PRD: Scope & User Flow | Menyusun ruang lingkup produk dan alur pengguna | Alisyah |
-| PRD: Tech & Components | Menyusun kebutuhan teknologi dan komponen sistem | Anjar |
-| README & PR Reviewer | Dokumentasi proyek dan pemeriksaan Pull Request | Afdal dan Barrie |
+| Repo Maintainer | Mengelola repositori, pengaturan Git, dan struktur folder proyek | Ridho |
+| PRD: Scope & User Flow | Menyusun ruang lingkup produk, kebutuhan pengguna, dan alur sistem | Alisyah |
+| PRD: Tech & Components | Mendokumentasikan kebutuhan teknologi dan komponen sistem | Anjar |
+| Quality Assurance & Usability Testing | Menyiapkan skenario pengujian, mengoordinasikan uji coba website, mencatat kendala pengguna, dan mendokumentasikan hasil evaluasi | Afdal |
+| README & PR Reviewer | Memelihara dokumentasi README serta memeriksa perubahan dan Pull Request sebelum digabungkan | Barrie |
 
 ## Teknologi
 

@@ -1,75 +1,173 @@
 # FIND & FOUND
 
-Platform web untuk melaporkan, mencari, dan mengklaim **barang hilang maupun temuan** di lingkungan kampus, supaya informasi tidak lagi tersebar di grup chat dan media sosial.
+FIND & FOUND adalah aplikasi web berbasis PHP dan MySQL untuk membantu mahasiswa melaporkan, mencari, dan mengklaim barang hilang maupun barang temuan di lingkungan kampus.
 
-## Tentang proyek
-
-Mahasiswa yang kehilangan dompet, ponsel, laptop, kartu mahasiswa, atau kunci biasanya bertanya di grup chat. Informasinya cepat tenggelam, dan tidak ada cara pasti untuk memastikan barang kembali ke pemilik yang benar.
-
-FIND & FOUND menyatukan semua laporan di satu tempat, menyediakan pencarian dengan filter, dan menambahkan **verifikasi klaim** oleh admin sebelum barang diserahkan.
+README ini menjelaskan cara menjalankan aplikasi di komputer lokal agar mentor, dosen, atau penguji dapat mencoba fitur website.
 
 ## Fitur utama
 
-- Login dengan email kampus.
-- Pencarian dan filter barang (nama, kategori, lokasi, tanggal, status).
-- Detail barang dengan pilihan jadwal pengambilan.
-- Pengajuan klaim bertahap dengan unggah bukti kepemilikan dan kode tiket.
-- Lapor kehilangan dan lapor penemuan.
-- Pemantauan status laporan dan klaim lewat halaman Status laporan.
-- Dashboard admin untuk memeriksa klaim dan memperbarui status barang.
+- Login dan registrasi pengguna.
+- Pencarian serta filter barang berdasarkan nama, kategori, lokasi, tanggal, dan status.
+- Melihat detail barang dan informasi pengambilan.
+- Membuat laporan kehilangan atau penemuan.
+- Mengajukan klaim dengan bukti kepemilikan.
+- Memantau status laporan dan klaim.
+- Dashboard admin untuk memeriksa laporan/klaim dan memperbarui status.
 
-Rincian lengkap ada di [PRD.md](PRD.md). Panduan kerja Git tim ada di [docs/git-workflow.md](docs/git-workflow.md).
+## Tim Pengembang
 
-## Tim dan peran
+| Peran | Tanggung jawab | Anggota |
+| --- | --- | --- |
+| Repo Maintainer | Mengelola repositori, pengaturan Git, dan struktur folder proyek | Ridho |
+| PRD: Scope & User Flow | Menyusun ruang lingkup produk, kebutuhan pengguna, dan alur sistem | Alisyah |
+| PRD: Tech & Components | Mendokumentasikan kebutuhan teknologi dan komponen sistem | Anjar |
+| Quality Assurance & Usability Testing | Menyiapkan skenario pengujian, mengoordinasikan uji coba website, mencatat kendala pengguna, dan mendokumentasikan hasil evaluasi | Afdal |
+| README & PR Reviewer | Memelihara dokumentasi README serta memeriksa perubahan dan Pull Request sebelum digabungkan | Barrie |
 
-| Peran | Tanggung jawab | Anggota | GitHub |
-| --- | --- | --- | --- |
-| Repo Maintainer | Inisialisasi repo, undang tim, `.gitignore`, struktur folder | [Ridho] | [@username] |
-| PRD: Scope & User Flow | Latar belakang produk, target pengguna, alur sistem | [Alisyah] | [@username] |
-| PRD: Tech & Components | Daftar section Figma, token desain, rencana teknologi | [anjar] | [@username] |
-| README & PR Reviewer | README profil tim dan validasi PR rekan sebelum merge | [afdal dan barrie] | [@username] |
+## Teknologi
 
-Jika tim hanya 3 orang, satu anggota memegang dua peran.
+- PHP 8.3 atau lebih baru
+- MySQL 8.0 atau lebih baru
+- HTML, CSS, dan JavaScript
+- PDO untuk koneksi database
+- Apache sebagai web server (misalnya melalui XAMPP atau Laragon)
 
-## Desain
+Versi PHP dan MySQL tersebut mengikuti lingkungan yang tercatat pada file dump database proyek. Versi lain mungkin dapat digunakan, tetapi belum diverifikasi.
 
-- Desain Figma: https://www.figma.com/design/x9sLfizRo6rn7Do5p1Irqc
-- Prototipe interaktif: https://www.figma.com/proto/x9sLfizRo6rn7Do5p1Irqc/Tugas-5---Prototipe-FIND---FOUND?node-id=3-2&p=f&t=UUbuZfazoG6VEEbW-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=3%3A2
+## Persiapan
 
-Prototipe terdiri dari 17 frame (01_Login sampai 17_Status_Laporan, termasuk dashboard admin dan verifikasi klaim) dan dibuat dengan Auto Layout serta Figma Variables dua tingkat (Primitives dan Semantics).
+Pastikan perangkat sudah memiliki:
 
-## Struktur repositori
+1. [Git](https://git-scm.com/downloads)
+2. [XAMPP](https://www.apachefriends.org/) atau [Laragon](https://laragon.org/) yang menyediakan Apache, PHP, dan MySQL.
+3. Browser web modern.
+
+## Instalasi dan menjalankan secara lokal
+
+### 1. Clone repository
+
+Buka Terminal, PowerShell, atau Git Bash. Masuk ke folder web server:
+
+- XAMPP: `C:\xampp\htdocs`
+- Laragon: `C:\laragon\www`
+
+Kemudian jalankan:
+
+```bash
+git clone https://github.com/ridhoAditamaR/find-and-found.git
+```
+
+Struktur folder aplikasi berada di dalam folder repository, yaitu `find-and-found/Find-and-Found/`.
+
+### 2. Jalankan Apache dan MySQL
+
+Buka XAMPP Control Panel atau Laragon, lalu jalankan layanan **Apache** dan **MySQL**.
+
+### 3. Buat database
+
+1. Buka phpMyAdmin melalui [http://localhost/phpmyadmin](http://localhost/phpmyadmin).
+2. Buat database baru dengan nama `find_found_db`.
+3. Gunakan collation `utf8mb4_unicode_ci` jika diminta memilih collation.
+4. Pilih database `find_found_db`, buka tab **Import**, lalu pilih file `find_found_db (2).sql` yang berada di folder utama repository.
+5. Jalankan proses import dan pastikan tidak ada pesan error.
+
+> File SQL tersebut merupakan dump database proyek dan berisi beberapa data contoh. Gunakan database lokal khusus untuk pengujian, bukan database produksi.
+
+### 4. Periksa konfigurasi database
+
+Buka file:
+
+```
+Find-and-Found/config/database.php
+```
+
+Konfigurasi bawaan proyek:
+
+```php
+$host = 'localhost';
+$dbname = 'find_found_db';
+$username = 'root';
+$password = '';
+```
+
+Konfigurasi tersebut sesuai dengan pengaturan MySQL default pada instalasi XAMPP tertentu. Jika MySQL lokal menggunakan username atau password berbeda, sesuaikan nilai `$username` dan `$password` dengan konfigurasi komputer masing-masing.
+
+Jangan unggah password database pribadi ke repository publik.
+
+### 5. Buka website
+
+Jika repository di-clone ke folder web server dengan nama `find-and-found`, buka alamat berikut:
+
+[http://localhost/find-and-found/Find-and-Found/](http://localhost/find-and-found/Find-and-Found/)
+
+Jika nama folder hasil clone atau lokasi instalasi berbeda, sesuaikan alamat URL dengan lokasi folder tersebut.
+
+### 6. Uji koneksi database jika diperlukan
+
+Buka alamat berikut di browser:
+
+[http://localhost/find-and-found/Find-and-Found/test_koneksi.php](http://localhost/find-and-found/Find-and-Found/test_koneksi.php)
+
+Jika berhasil, halaman akan menampilkan pesan **Koneksi Database Berhasil!** beserta nama database. Setelah pengujian, hapus atau nonaktifkan file `test_koneksi.php` dari lingkungan yang dapat diakses publik.
+
+## Membuat akun administrator lokal
+
+Repository menyediakan file `Find-and-Found/buat_admin.php` untuk membuat akun administrator lokal.
+
+1. Pastikan database sudah berhasil diimpor dan koneksi database berjalan.
+2. Buka alamat berikut satu kali:
+
+   `http://localhost/find-and-found/Find-and-Found/buat_admin.php`
+
+3. Jika berhasil, file akan menampilkan pesan bahwa akun admin berhasil dibuat.
+4. Setelah akun berhasil dibuat, segera hapus atau ubah nama file `buat_admin.php` agar tidak dapat dijalankan kembali oleh pengunjung.
+
+**Kredensial administrator yang ditetapkan oleh script saat ini:**
+
+| Kolom | Nilai |
+| --- | --- |
+| Email | `admin@bsi.ac.id` |
+| Password | `Admin12345` |
+
+Script membuat password menggunakan `password_hash()`. Kredensial di atas hanya untuk pengujian lokal. Ganti password untuk penggunaan selain pengujian dan jangan gunakan akun ini pada server publik.
+
+Jika script menampilkan kegagalan karena email sudah terdaftar, jangan jalankan berulang kali. Periksa tabel pengguna di database dan gunakan akun admin yang sudah tersedia.
+
+## Catatan untuk pengujian
+
+- Gunakan data contoh atau data dummy saat demonstrasi.
+- Jangan masukkan password pribadi, data mahasiswa asli, atau informasi sensitif ke lingkungan demo.
+- Fitur yang memerlukan layanan eksternal seperti pengiriman email mungkin memerlukan konfigurasi tambahan. Konfigurasi layanan tersebut tidak disediakan dalam panduan ini.
+- Jika halaman tidak dapat dibuka, pastikan Apache aktif dan URL mengarah ke folder `Find-and-Found`.
+- Jika muncul pesan koneksi database gagal, periksa apakah MySQL aktif, nama database benar, dan username/password pada `config/database.php` sesuai.
+- Jika gambar unggahan tidak muncul, periksa izin tulis folder `Find-and-Found/uploads/` dan pastikan folder tersebut tersedia.
+
+## Struktur repository
 
 ```
 find-and-found/
-├── README.md        # profil tim, peran, tautan Figma
-├── PRD.md           # product requirements document
-├── .gitignore
-└── docs/
-    ├── git-workflow.md  # panduan Git dan pembagian branch tim
-    ├── user-flow/       # diagram alur (draw.io dan gambar)
-    └── wireframe/       # wireframe dan tangkapan layar prototipe
+├── Find-and-Found/
+│   ├── admin/                 # Halaman dan proses administrator
+│   ├── assets/                # Asset tampilan
+│   ├── auth/                  # Login, registrasi, dan logout
+│   ├── config/
+│   │   └── database.php       # Konfigurasi koneksi database
+│   ├── mahasiswa/             # Halaman dan proses pengguna
+│   ├── uploads/               # Berkas unggahan
+│   ├── index.html             # Halaman awal
+│   ├── buat_admin.php         # Script pembuatan admin lokal
+│   └── test_koneksi.php       # Script uji koneksi database
+├── docs/                      # Dokumentasi proyek
+├── find_found_db (2).sql      # Dump database
+├── PRD.md                     # Product Requirements Document
+└── README.md
 ```
 
-Folder kode (misalnya `src/`) ditambahkan pada Modul 7.
+## Dokumentasi
 
-## Alur kerja Git
+- [Product Requirements Document](PRD.md)
+- [Panduan Git dan pembagian branch](docs/git-workflow.md)
 
-1. **Clone:** `git clone ridhoAditamaR/find-and-found` lalu `git pull origin main` sebelum mulai.
-2. **Branch:** jangan commit langsung ke `main`. Buat branch per tugas.
-   - Dokumen: `docs/prd-scope`, `docs/prd-tech`, `docs/readme-setup`
-   - Fitur (Modul 7): `feat/nama-fitur`
-3. **Commit:** pesan singkat dengan awalan, misalnya:
-   - `docs: tambah product overview pada PRD`
-   - `docs: lengkapi tabel peran di README`
-   - `fix: perbaiki tautan Figma`
-4. **Push:** `git push -u origin nama-branch`
-5. **Pull Request:** buka PR ke `main`, minta review minimal satu rekan, tulis komentar review, lalu merge setelah disetujui.
+## Repository
 
-```bash
-git clone ridhoAditamaR/find-and-found
-git checkout -b docs/prd-scope
-git add PRD.md
-git commit -m "docs: tambah product overview pada PRD"
-git push -u origin docs/prd-scope
-```
+[https://github.com/ridhoAditamaR/find-and-found](https://github.com/ridhoAditamaR/find-and-found)

@@ -14,6 +14,15 @@ README ini menjelaskan cara menjalankan aplikasi di komputer lokal agar mentor, 
 - Memantau status laporan dan klaim.
 - Dashboard admin untuk memeriksa laporan/klaim dan memperbarui status.
 
+## Tim Pengembang
+
+| Peran | Tanggung jawab | Anggota |
+| --- | --- | --- |
+| Repo Maintainer | Inisialisasi repositori, pengaturan Git, dan struktur folder | Ridho |
+| PRD: Scope & User Flow | Menyusun ruang lingkup produk dan alur pengguna | Alisyah |
+| PRD: Tech & Components | Menyusun kebutuhan teknologi dan komponen sistem | Anjar |
+| README & PR Reviewer | Dokumentasi proyek dan pemeriksaan Pull Request | Afdal dan Barrie |
+
 ## Teknologi
 
 - PHP 8.3 atau lebih baru

@@ -118,9 +118,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Daftar - FIND & FOUND</title>
+
     <link rel="icon" type="image/png" href="../assets/images/favicon.png">
     <link rel="stylesheet" href="../assets/css/login.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Microsoft Clarity -->
+    <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "ztb5p18dky");
+    </script>
 
     <style>
         .register-card {
@@ -179,6 +189,35 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             border-radius: 6px;
             font-size: 12px;
             font-weight: 600;
+        }
+
+        /* Fitur tampil/sembunyikan password */
+        .password-input-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .password-input-wrapper input {
+            width: 100%;
+            padding-right: 40px !important;
+            box-sizing: border-box;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #777;
+            cursor: pointer;
+            font-size: 14px;
+            padding: 5px;
+        }
+
+        .password-toggle:hover {
+            color: #5145df;
         }
     </style>
 </head>
@@ -305,28 +344,56 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         >
                     </div>
 
+                    <!-- KATA SANDI -->
                     <div class="form-group">
                         <label for="password">Kata sandi</label>
-                        <input
-                            type="password"
-                            id="password"
-                            name="password"
-                            placeholder="Minimal 8 karakter"
-                            minlength="8"
-                            required
-                        >
+
+                        <div class="password-input-wrapper">
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Minimal 8 karakter"
+                                minlength="8"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                onclick="togglePassword('password', this)"
+                                aria-label="Tampilkan kata sandi"
+                                aria-pressed="false"
+                            >
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
                     </div>
 
+                    <!-- KONFIRMASI KATA SANDI -->
                     <div class="form-group">
                         <label for="konfirmasi_password">Konfirmasi kata sandi</label>
-                        <input
-                            type="password"
-                            id="konfirmasi_password"
-                            name="konfirmasi_password"
-                            placeholder="Ulangi kata sandi"
-                            minlength="8"
-                            required
-                        >
+
+                        <div class="password-input-wrapper">
+                            <input
+                                type="password"
+                                id="konfirmasi_password"
+                                name="konfirmasi_password"
+                                placeholder="Ulangi kata sandi"
+                                minlength="8"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                onclick="togglePassword('konfirmasi_password', this)"
+                                aria-label="Tampilkan kata sandi"
+                                aria-pressed="false"
+                            >
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
                     </div>
 
                     <button type="submit" class="btn-login">
@@ -347,6 +414,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </section>
 
 </div>
+
+<!-- JavaScript fitur mata password -->
+<script>
+function togglePassword(inputId, button) {
+    const input = document.getElementById(inputId);
+    const icon = button.querySelector('i');
+
+    if (input.type === 'password') {
+        input.type = 'text';
+
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+
+        button.setAttribute('aria-label', 'Sembunyikan kata sandi');
+        button.setAttribute('aria-pressed', 'true');
+
+    } else {
+        input.type = 'password';
+
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+
+        button.setAttribute('aria-label', 'Tampilkan kata sandi');
+        button.setAttribute('aria-pressed', 'false');
+    }
+}
+</script>
 
 </body>
 </html>

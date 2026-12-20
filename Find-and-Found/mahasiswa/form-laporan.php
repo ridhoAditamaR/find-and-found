@@ -113,6 +113,28 @@ function e($value) {
 
     <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 22px;
+            color: #5146e5;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color .2s ease;
+        }
+
+        .back-link:hover {
+            color: #4035c7;
+        }
+
+        .back-link i {
+            font-size: 13px;
+        }
+    </style>
 </head>
 
 <body>
@@ -141,6 +163,13 @@ function e($value) {
 
 <!-- MAIN CONTENT -->
 <main class="main-container">
+
+    <?php if ($jenisLaporan === 'penemuan'): ?>
+        <a href="dashboard.php" class="back-link">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Kembali</span>
+        </a>
+    <?php endif; ?>
 
     <div class="page-heading">
 

@@ -445,12 +445,12 @@ a {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
 }
 
 .section-heading a {
     color: #4f46e5;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
 }
 
@@ -461,15 +461,15 @@ a {
 .report-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 20px;
+    gap: 14px;
 }
 
 .report-card {
     min-width: 0;
-    padding: 12px;
+    padding: 9px;
     background: #ffffff;
     border: 1px solid #e2e8f0;
-    border-radius: 12px;
+    border-radius: 10px;
     overflow: hidden;
     transition: border-color 0.2s ease;
 }
@@ -480,10 +480,10 @@ a {
 
 .report-image {
     width: 100%;
-    height: 150px;
+    height: 115px;
     overflow: hidden;
     background: #f1f5f9;
-    border-radius: 8px;
+    border-radius: 7px;
 }
 
 .report-image img {
@@ -493,14 +493,14 @@ a {
 }
 
 .report-info {
-    padding-top: 12px;
+    padding-top: 9px;
 }
 
 .report-status {
     display: inline-block;
-    padding: 4px 10px;
-    border-radius: 6px;
-    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-size: 10px;
     font-weight: 600;
 }
 
@@ -520,8 +520,8 @@ a {
 }
 
 .report-info h3 {
-    margin-top: 10px;
-    font-size: 16px;
+    margin-top: 8px;
+    font-size: 14px;
     font-weight: 700;
     color: #0f172a;
     overflow: hidden;
@@ -532,21 +532,21 @@ a {
 .report-location {
     display: flex;
     align-items: center;
-    gap: 8px;
-    margin-top: 10px;
+    gap: 6px;
+    margin-top: 7px;
     color: #475569;
-    font-size: 13px;
+    font-size: 12px;
 }
 
 .report-location i {
     color: #64748b;
-    font-size: 14px;
+    font-size: 12px;
 }
 
 .report-date {
-    margin-top: 10px;
+    margin-top: 7px;
     color: #94a3b8;
-    font-size: 12px;
+    font-size: 11px;
 }
 
 .empty-report {
@@ -670,11 +670,23 @@ a {
     }
 
     .report-grid {
-        grid-template-columns: 1fr;
-        gap: 15px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
     }
 
     .report-image {
-        height: 200px;
+        height: 100px;
+    }
+
+    .report-card {
+        padding: 8px;
+    }
+
+    .report-info h3 {
+        font-size: 12px;
+    }
+
+    .report-location {
+        font-size: 11px;
     }
 }

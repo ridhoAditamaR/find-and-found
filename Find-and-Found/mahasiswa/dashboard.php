@@ -103,7 +103,7 @@ function tanggalIndonesia($tanggal)
 
     <title>Beranda - FIND & FOUND</title>
     <link rel="icon" type="image/png" href="../assets/images/favicon.png">
-    <link rel="stylesheet" href="../assets/css/mahasiswa-dashboard.css">
+    <link rel="stylesheet" href="../assets/css/mahasiswa-dashboard.css?v=3">
 
     <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
